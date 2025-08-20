@@ -1,82 +1,51 @@
-# Lightweight React Template for KAVIA
+# To-Do List Frontend (React)
 
-This project provides a minimal React template with a clean, modern UI and minimal dependencies.
+A responsive, accessible React app for user authentication and to-do task management.
+It integrates with the Backend container via REST API and handles JWT tokens, session state, and notifications.
 
 ## Features
+- User Registration, Login, Logout, Password Reset
+- Account page
+- Tasks: create, edit, delete, mark complete/incomplete
+- JWT token handling via Authorization header
+- Error/success notifications (react-hot-toast)
+- Responsive modern UI with light/dark theme toggle
+- Accessible forms with validation
 
-- **Lightweight**: No heavy UI frameworks - uses only vanilla CSS and React
-- **Modern UI**: Clean, responsive design with KAVIA brand styling
-- **Fast**: Minimal dependencies for quick loading times
-- **Simple**: Easy to understand and modify
+## Setup
 
-## Getting Started
+1) Install dependencies
+   npm install
 
-In the project directory, you can run:
+2) Configure environment
+   Copy .env.example to .env and set:
+   - REACT_APP_API_BASE_URL=http://localhost:4000
+   - REACT_APP_SITE_URL=http://localhost:3000
 
-### `npm start`
+3) Run development server
+   npm start
 
-Runs the app in development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Open http://localhost:3000
 
-### `npm test`
+## API
+The app expects the backend endpoints defined in Backend/interfaces/openapi.json:
+- POST /api/auth/register
+- POST /api/auth/login
+- GET  /api/auth/me
+- POST /api/auth/request-password-reset
+- POST /api/auth/reset-password
+- GET  /api/tasks
+- POST /api/tasks
+- GET  /api/tasks/{id}
+- PUT  /api/tasks/{id}
+- PATCH /api/tasks/{id}
+- DELETE /api/tasks/{id}
 
-Launches the test runner in interactive watch mode.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Security Notes
+- JWT is stored in localStorage for SPA practicality. For production, prefer httpOnly cookies from the backend if feasible.
+- No secrets should be committed; keep .env local.
 
 ## Customization
-
-### Colors
-
-The main brand colors are defined as CSS variables in `src/App.css`:
-
-```css
-:root {
-  --kavia-orange: #E87A41;
-  --kavia-dark: #1A1A1A;
-  --text-color: #ffffff;
-  --text-secondary: rgba(255, 255, 255, 0.7);
-  --border-color: rgba(255, 255, 255, 0.1);
-}
-```
-
-### Components
-
-This template uses pure HTML/CSS components instead of a UI framework. You can find component styles in `src/App.css`. 
-
-Common components include:
-- Buttons (`.btn`, `.btn-large`)
-- Container (`.container`)
-- Navigation (`.navbar`)
-- Typography (`.title`, `.subtitle`, `.description`)
-
-## Learn More
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- Theme and component styles are in src/App.css
+- API client is in src/api/client.js
+- Auth/session state is in src/context/AuthContext.js
